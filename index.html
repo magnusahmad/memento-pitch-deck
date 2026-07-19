@@ -19,12 +19,12 @@
       --muted: #6f6870;
       --quiet: #9d959d;
       --line: #e8dfe5;
-      --paper: #fdf8f8;
-      --paper-soft: #f7f3f2;
-      --paper-deep: #f1edec;
+      --paper: #fdfbfa;
+      --paper-soft: #f8f6f5;
+      --paper-deep: #f1efee;
       --pink: #df8cb7;
       --pink-deep: #b85f8b;
-      --pink-pale: #ffdeef;
+      --pink-pale: #f9eaf1;
       --lilac: #eae1f3;
       --mint: #dff1e7;
       --mint-deep: #377658;
@@ -163,8 +163,8 @@
     /* Cover */
     .cover {
       background:
-        radial-gradient(circle at 86% 30%, rgb(255 222 240 / 32%), transparent 28rem),
-        radial-gradient(circle at 12% 96%, rgb(220 235 242 / 22%), transparent 32rem),
+        radial-gradient(circle at 86% 30%, rgb(255 222 240 / 11%), transparent 28rem),
+        radial-gradient(circle at 12% 96%, rgb(220 235 242 / 14%), transparent 32rem),
         var(--paper);
       min-height: 100svh;
       padding: 72px 0 0;
@@ -361,8 +361,8 @@
     /* Founder */
     .founder {
       background:
-        radial-gradient(circle at 8% 83%, rgb(220 235 242 / 46%), transparent 23rem),
-        radial-gradient(circle at 92% 14%, rgb(255 222 240 / 36%), transparent 25rem),
+        radial-gradient(circle at 8% 83%, rgb(220 235 242 / 20%), transparent 23rem),
+        radial-gradient(circle at 92% 14%, rgb(255 222 240 / 8%), transparent 25rem),
         var(--paper-soft);
       display: grid;
       padding: clamp(92px, 13vw, 158px) 0;
@@ -370,7 +370,6 @@
     .founder .shell { align-self: center; width: 100%; }
     .founder-layout { align-items: center; display: grid; gap: clamp(42px, 8vw, 110px); grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr); }
     .founder-portrait { margin: 0; position: relative; }
-    .founder-portrait::before { background: var(--pink-pale); border-radius: 30px; content: ""; inset: -16px 17px 17px -16px; position: absolute; }
     .founder-portrait img { border: 1px solid rgb(255 255 255 / 82%); border-radius: 28px; box-shadow: 0 25px 55px rgb(63 42 53 / 13%); display: block; object-fit: cover; object-position: center top; position: relative; width: 100%; }
     .founder-portrait figcaption { color: var(--muted); font-size: .66rem; font-weight: 650; letter-spacing: .08em; margin-top: 16px; text-transform: uppercase; }
     .founder-copy h2 { font-size: clamp(3rem, 5.4vw, 5.7rem); font-weight: 660; letter-spacing: -.07em; line-height: .91; margin: 17px 0 0; }
@@ -412,8 +411,8 @@
     /* Closing */
     .closing {
       background:
-        radial-gradient(circle at 83% 24%, rgb(223 140 183 / 27%), transparent 22rem),
-        radial-gradient(circle at 14% 95%, rgb(168 215 184 / 26%), transparent 26rem),
+        radial-gradient(circle at 83% 24%, rgb(223 140 183 / 12%), transparent 22rem),
+        radial-gradient(circle at 14% 95%, rgb(168 215 184 / 14%), transparent 26rem),
         var(--plum);
       color: white;
       min-height: 100svh;
@@ -505,26 +504,26 @@
     @page { size: 13.333in 7.5in; margin: 0; }
     @media print {
       html { scroll-behavior: auto; scroll-snap-type: none; }
-      :root { --paper: #fffdfd; --paper-soft: #fbf9f8; --paper-deep: #f5f2f1; --pink-pale: #fcecf4; }
+      :root { --paper: #fffefe; --paper-soft: #fcfbfa; --paper-deep: #f6f4f3; --pink-pale: #f8f1f4; }
       body { -webkit-print-color-adjust: exact; background: var(--paper); print-color-adjust: exact; }
       .deck-nav { position: absolute; }
       .nav-links { display: flex; }
       .cover {
         background:
-          radial-gradient(circle at 86% 30%, rgb(255 222 240 / 14%), transparent 28rem),
-          radial-gradient(circle at 12% 96%, rgb(220 235 242 / 10%), transparent 32rem),
+          radial-gradient(circle at 86% 30%, rgb(255 222 240 / 5%), transparent 28rem),
+          radial-gradient(circle at 12% 96%, rgb(220 235 242 / 8%), transparent 32rem),
           var(--paper);
       }
       .founder {
         background:
-          radial-gradient(circle at 8% 83%, rgb(220 235 242 / 16%), transparent 23rem),
-          radial-gradient(circle at 92% 14%, rgb(255 222 240 / 13%), transparent 25rem),
+          radial-gradient(circle at 8% 83%, rgb(220 235 242 / 9%), transparent 23rem),
+          radial-gradient(circle at 92% 14%, rgb(255 222 240 / 4%), transparent 25rem),
           var(--paper-soft);
       }
       .closing {
         background:
-          radial-gradient(circle at 83% 24%, rgb(223 140 183 / 15%), transparent 22rem),
-          radial-gradient(circle at 14% 95%, rgb(168 215 184 / 12%), transparent 26rem),
+          radial-gradient(circle at 83% 24%, rgb(223 140 183 / 8%), transparent 22rem),
+          radial-gradient(circle at 14% 95%, rgb(168 215 184 / 9%), transparent 26rem),
           var(--plum);
       }
       .cover-grid { grid-template-columns: minmax(0, .97fr) minmax(420px, 1.03fr); padding-top: 54px; }
