@@ -379,10 +379,9 @@
     .founder-credentials { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(28px, 4vw, 44px); }
     .founder-credential { background: rgb(255 255 255 / 88%); border: 1px solid var(--line); border-radius: 16px; min-height: 100px; padding: 17px 18px; }
     .founder-credential > span { color: var(--muted); display: block; font-size: .59rem; font-weight: 720; letter-spacing: .1em; text-transform: uppercase; }
-    .founder-education { align-items: center; display: flex; gap: 24px; grid-column: 1 / -1; justify-content: space-between; min-height: 92px; }
-    .founder-education > span { flex: 0 0 75px; }
-    .founder-logo-row { align-items: center; display: flex; flex: 1; gap: clamp(22px, 4vw, 56px); justify-content: flex-end; }
-    .founder-education img { display: block; max-height: 47px; max-width: 190px; object-fit: contain; }
+    .founder-education { align-items: center; display: flex; justify-content: center; min-height: 100px; }
+    .founder-logo-row { align-items: center; display: flex; gap: clamp(18px, 2.2vw, 28px); justify-content: center; width: 100%; }
+    .founder-education img { display: block; max-height: 42px; max-width: 142px; object-fit: contain; }
     .founder-lbs-mark { align-items: center; background: #192f5d; border-radius: 7px; display: flex; height: 58px; justify-content: center; padding: 7px; width: 58px; }
     .founder-education .lbs-logo { height: 100%; max-height: none; max-width: none; width: 100%; }
     .founder-blocksense { background: var(--plum); border-color: var(--plum); }
@@ -488,7 +487,6 @@
       .scale-row p { grid-column: 2 / 4; }
       .scale-row i { grid-column: 3; grid-row: 1; }
       .founder-credentials { grid-template-columns: 1fr; }
-      .founder-education { align-items: flex-start; flex-direction: column; gap: 15px; }
       .founder-logo-row { justify-content: flex-start; }
       .founder-education img { max-height: 41px; max-width: 168px; }
       .founder-lbs-mark { height: 52px; width: 52px; }
@@ -714,7 +712,7 @@
             <p class="founder-tenure">10 years in product &amp; tech.</p>
             <p class="founder-summary">A repeat founder and product operator building Memento’s adaptive learning layer for education.</p>
             <div class="founder-credentials" aria-label="Magnus Ahmad credentials">
-              <article class="founder-credential founder-education"><span>Education</span><div class="founder-logo-row"><img src="assets/oxford-university.svg" alt="University of Oxford"><div class="founder-lbs-mark"><img class="lbs-logo" src="assets/london-business-school.svg" alt="London Business School"></div></div></article>
+              <article class="founder-credential founder-education"><div class="founder-logo-row"><img src="assets/oxford-university.svg" alt="University of Oxford"><div class="founder-lbs-mark"><img class="lbs-logo" src="assets/london-business-school.svg" alt="London Business School"></div></div></article>
               <article class="founder-credential founder-blocksense"><span>Repeat founder</span><img src="assets/blocksense-network.svg" alt="Blocksense Network"></article>
               <article class="founder-credential founder-amazon"><span>Ex Amazon</span><img src="assets/amazon.svg" alt="Amazon"></article>
             </div>
