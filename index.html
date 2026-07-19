@@ -507,9 +507,28 @@
     @page { size: 13.333in 7.5in; margin: 0; }
     @media print {
       html { scroll-behavior: auto; scroll-snap-type: none; }
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      :root { --paper: #fffdfd; --paper-soft: #fbf9f8; --paper-deep: #f5f2f1; --pink-pale: #fcecf4; }
+      body { -webkit-print-color-adjust: exact; background: var(--paper); print-color-adjust: exact; }
       .deck-nav { position: absolute; }
       .nav-links { display: flex; }
+      .cover {
+        background:
+          radial-gradient(circle at 86% 30%, rgb(255 222 240 / 14%), transparent 28rem),
+          radial-gradient(circle at 12% 96%, rgb(220 235 242 / 10%), transparent 32rem),
+          var(--paper);
+      }
+      .founder {
+        background:
+          radial-gradient(circle at 8% 83%, rgb(220 235 242 / 16%), transparent 23rem),
+          radial-gradient(circle at 92% 14%, rgb(255 222 240 / 13%), transparent 25rem),
+          var(--paper-soft);
+      }
+      .closing {
+        background:
+          radial-gradient(circle at 83% 24%, rgb(223 140 183 / 15%), transparent 22rem),
+          radial-gradient(circle at 14% 95%, rgb(168 215 184 / 12%), transparent 26rem),
+          var(--plum);
+      }
       .cover-grid { grid-template-columns: minmax(0, .97fr) minmax(420px, 1.03fr); padding-top: 54px; }
       .cover-art { margin: 0; min-height: 480px; transform: none; width: auto; }
       .problem-grid { grid-template-columns: minmax(0, .95fr) minmax(360px, .8fr); }
