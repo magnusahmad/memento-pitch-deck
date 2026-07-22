@@ -19,12 +19,12 @@
       --muted: #6f6870;
       --quiet: #9d959d;
       --line: #e8dfe5;
-      --paper: #fdfbfa;
-      --paper-soft: #f8f6f5;
-      --paper-deep: #f1efee;
+      --paper: #fdf8f8;
+      --paper-soft: #f7f3f2;
+      --paper-deep: #f1edec;
       --pink: #df8cb7;
       --pink-deep: #b85f8b;
-      --pink-pale: #f9eaf1;
+      --pink-pale: #ffdeef;
       --lilac: #eae1f3;
       --mint: #dff1e7;
       --mint-deep: #377658;
@@ -109,10 +109,11 @@
       scroll-snap-align: start;
       scroll-snap-stop: always;
     }
+    main > section[hidden] { display: none; }
     main > section::after {
       bottom: 24px;
       color: var(--page-color);
-      content: counter(deck-page, decimal-leading-zero) " / 09";
+      content: counter(deck-page, decimal-leading-zero) " / 07";
       font-size: .66rem;
       font-weight: 700;
       letter-spacing: .12em;
@@ -163,8 +164,8 @@
     /* Cover */
     .cover {
       background:
-        radial-gradient(circle at 86% 30%, rgb(255 222 240 / 11%), transparent 28rem),
-        radial-gradient(circle at 12% 96%, rgb(220 235 242 / 14%), transparent 32rem),
+        radial-gradient(circle at 86% 30%, rgb(255 222 240 / 32%), transparent 28rem),
+        radial-gradient(circle at 12% 96%, rgb(220 235 242 / 22%), transparent 32rem),
         var(--paper);
       min-height: 100svh;
       padding: 72px 0 0;
@@ -196,6 +197,10 @@
     .scroll-cue::before { background: var(--pink-deep); border-radius: 8px; content: ""; height: 27px; position: relative; width: 1px; }
 
     .cover-art { min-height: 480px; position: relative; }
+    .orbit { border: 1px solid rgb(184 95 139 / 21%); border-radius: 50%; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); }
+    .orbit-a { height: 470px; width: 470px; }
+    .orbit-b { height: 340px; width: 340px; }
+    .orbit-c { height: 205px; width: 205px; }
     .capability-card {
       background: rgb(255 255 255 / 86%);
       border: 1px solid rgb(255 255 255 / 93%);
@@ -240,6 +245,10 @@
     .mini-progress i { background: var(--pink-deep); border-radius: inherit; display: block; height: 100%; width: 72%; }
     .signal-pill { align-items: center; display: flex; gap: 6px; }
     .signal-pill b { background: var(--mint); border-radius: 50%; color: var(--mint-deep); font-size: .65rem; height: 19px; padding-top: 2px; text-align: center; width: 19px; }
+    .floating-node { border-radius: 50%; position: absolute; z-index: 2; }
+    .node-pink { background: var(--pink); box-shadow: 0 0 0 11px rgb(223 140 183 / 12%); height: 15px; right: 17%; top: 14%; width: 15px; }
+    .node-mint { background: #a8d7b8; box-shadow: 0 0 0 9px rgb(168 215 184 / 16%); bottom: 19%; height: 12px; left: 13%; width: 12px; }
+    .node-sky { background: #adcbd9; box-shadow: 0 0 0 9px rgb(173 203 217 / 18%); bottom: 6%; height: 10px; left: 35%; width: 10px; }
 
     /* Problem */
     .problem { padding: clamp(92px, 13vw, 172px) 0; }
@@ -350,36 +359,6 @@
     .scale-row p { color: rgb(255 255 255 / 61%); font-size: .76rem; line-height: 1.5; max-width: 475px; }
     .scale-row i { color: #f1b2d2; font-size: 1.25rem; font-style: normal; text-align: right; }
 
-    /* Founder */
-    .founder {
-      background:
-        radial-gradient(circle at 8% 83%, rgb(220 235 242 / 20%), transparent 23rem),
-        radial-gradient(circle at 92% 14%, rgb(255 222 240 / 8%), transparent 25rem),
-        var(--paper-soft);
-      display: grid;
-      padding: clamp(92px, 13vw, 158px) 0;
-    }
-    .founder .shell { align-self: center; width: 100%; }
-    .founder-layout { align-items: center; display: grid; gap: clamp(42px, 8vw, 110px); grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr); }
-    .founder-portrait { margin: 0; position: relative; }
-    .founder-portrait img { border: 1px solid rgb(255 255 255 / 82%); border-radius: 28px; box-shadow: 0 25px 55px rgb(63 42 53 / 13%); display: block; object-fit: cover; object-position: center top; position: relative; width: 100%; }
-    .founder-portrait figcaption { color: var(--muted); font-size: .66rem; font-weight: 650; letter-spacing: .08em; margin-top: 16px; text-transform: uppercase; }
-    .founder-copy h2 { font-size: clamp(3rem, 5.4vw, 5.7rem); font-weight: 660; letter-spacing: -.07em; line-height: .91; margin: 17px 0 0; }
-    .founder-tenure { color: var(--pink-deep); font-size: clamp(1.04rem, 1.65vw, 1.25rem); font-weight: 620; letter-spacing: -.025em; margin: 17px 0 0; }
-    .founder-summary { color: var(--muted); font-size: .92rem; line-height: 1.55; margin: 13px 0 0; max-width: 520px; }
-    .founder-credentials { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(28px, 4vw, 44px); }
-    .founder-credential { background: rgb(255 255 255 / 88%); border: 1px solid var(--line); border-radius: 16px; min-height: 100px; padding: 17px 18px; }
-    .founder-credential > span { color: var(--muted); display: block; font-size: .59rem; font-weight: 720; letter-spacing: .1em; text-transform: uppercase; }
-    .founder-education { align-items: center; display: flex; justify-content: center; min-height: 100px; }
-    .founder-logo-row { align-items: center; display: flex; gap: clamp(18px, 2.2vw, 28px); justify-content: center; width: 100%; }
-    .founder-education img { display: block; max-height: 42px; max-width: 142px; object-fit: contain; }
-    .founder-lbs-mark { align-items: center; background: #192f5d; border-radius: 7px; display: flex; height: 58px; justify-content: center; padding: 7px; width: 58px; }
-    .founder-education .lbs-logo { height: 100%; max-height: none; max-width: none; width: 100%; }
-    .founder-blocksense { background: var(--plum); border-color: var(--plum); }
-    .founder-blocksense > span { color: rgb(255 255 255 / 58%); }
-    .founder-blocksense img { display: block; margin-top: 18px; max-width: 172px; width: 100%; }
-    .founder-amazon img { display: block; margin-top: 21px; max-width: 133px; width: 100%; }
-
     /* Roadmap */
     .roadmap { padding: clamp(94px, 14vw, 177px) 0; }
     .roadmap-grid { align-items: end; display: grid; gap: 44px; grid-template-columns: .72fr 1.28fr; }
@@ -403,8 +382,8 @@
     /* Closing */
     .closing {
       background:
-        radial-gradient(circle at 83% 24%, rgb(223 140 183 / 12%), transparent 22rem),
-        radial-gradient(circle at 14% 95%, rgb(168 215 184 / 14%), transparent 26rem),
+        radial-gradient(circle at 83% 24%, rgb(223 140 183 / 27%), transparent 22rem),
+        radial-gradient(circle at 14% 95%, rgb(168 215 184 / 26%), transparent 26rem),
         var(--plum);
       color: white;
       min-height: 100svh;
@@ -421,7 +400,7 @@
 
     @media (max-width: 980px) {
       .nav-links { display: none; }
-      .cover-grid, .problem-grid, .distribution-layout, .founder-layout, .roadmap-grid { grid-template-columns: 1fr; }
+      .cover-grid, .problem-grid, .distribution-layout, .roadmap-grid { grid-template-columns: 1fr; }
       .cover-grid { padding-top: 55px; }
       .cover-art { margin: -8px auto 0; min-height: 430px; width: min(600px, 100%); }
       .problem-copy h2 { max-width: 12ch; }
@@ -432,9 +411,6 @@
       .engine-connector { display: none; }
       .wedge-grid { grid-template-columns: repeat(3, 1fr); }
       .distribution-layout { gap: 54px; }
-      .founder-layout { gap: 48px; }
-      .founder-portrait { margin: 0 auto; max-width: 390px; width: min(100%, 390px); }
-      .founder-copy { margin: 0 auto; max-width: 650px; width: 100%; }
       .scale-row { grid-template-columns: 85px minmax(150px, .62fr) 1.2fr 25px; }
     }
     @media (max-width: 680px) {
@@ -448,10 +424,11 @@
       .cover-sub { margin-top: 22px; }
       .cover-meta { margin-top: 25px; }
       .cover-art { min-height: 353px; transform: scale(.93); transform-origin: top center; width: 108%; }
+      .orbit-a { height: 390px; width: 390px; }.orbit-b { height: 290px; width: 290px; }.orbit-c { height: 185px; width: 185px; }
       .next-card { bottom: 25px; right: 2%; }.signal-card { left: 0; top: 13px; }
       .scroll-cue { display: none; }
       .section-intro h2, .big-statement { font-size: clamp(2.55rem, 12.2vw, 4.1rem); }
-      .problem, .distribution, .founder, .roadmap { padding: 90px 0; }
+      .problem, .distribution, .roadmap { padding: 90px 0; }
       .system, .scale, .wedge { padding: 90px 0; }
       .problem-strip { grid-template-columns: 1fr; margin-top: 50px; }
       .problem-point { border-bottom: 1px solid var(--line); min-height: auto; padding: 23px 0; }
@@ -476,10 +453,6 @@
       .scale-row { align-items: start; gap: 8px; grid-template-columns: 78px 1fr 20px; padding: 21px 0; }
       .scale-row p { grid-column: 2 / 4; }
       .scale-row i { grid-column: 3; grid-row: 1; }
-      .founder-credentials { grid-template-columns: 1fr; }
-      .founder-logo-row { justify-content: flex-start; }
-      .founder-education img { max-height: 41px; max-width: 168px; }
-      .founder-lbs-mark { height: 52px; width: 52px; }
       .roadmap-line { margin-top: 12px; }
       .milestone { grid-template-columns: 64px 1fr; }
       .milestone::before { left: -31px; }
@@ -491,70 +464,6 @@
       .closing .shell { min-height: calc(100svh - 62px); }
       .closing-main { padding: 85px 0 58px; }
       .closing h2 { font-size: clamp(3.2rem, 14vw, 5rem); }
-    }
-    @page { size: 13.333in 7.5in; margin: 0; }
-    @media print {
-      html { scroll-behavior: auto; scroll-snap-type: none; }
-      :root { --paper: #fffefe; --paper-soft: #fcfbfa; --paper-deep: #f6f4f3; --pink-pale: #f8f1f4; }
-      body { -webkit-print-color-adjust: exact; background: var(--paper); print-color-adjust: exact; }
-      .deck-nav { position: absolute; }
-      .nav-links { display: flex; }
-      .cover {
-        background:
-          radial-gradient(circle at 86% 30%, rgb(255 222 240 / 5%), transparent 28rem),
-          radial-gradient(circle at 12% 96%, rgb(220 235 242 / 8%), transparent 32rem),
-          var(--paper);
-      }
-      .founder {
-        background:
-          radial-gradient(circle at 8% 83%, rgb(220 235 242 / 9%), transparent 23rem),
-          radial-gradient(circle at 92% 14%, rgb(255 222 240 / 4%), transparent 25rem),
-          var(--paper-soft);
-      }
-      .closing {
-        background:
-          radial-gradient(circle at 83% 24%, rgb(223 140 183 / 8%), transparent 22rem),
-          radial-gradient(circle at 14% 95%, rgb(168 215 184 / 9%), transparent 26rem),
-          var(--plum);
-      }
-      .cover-grid { grid-template-columns: minmax(0, .97fr) minmax(420px, 1.03fr); padding-top: 54px; }
-      .cover-art { margin: 0; min-height: 480px; transform: none; width: auto; }
-      .problem-grid { grid-template-columns: minmax(0, .95fr) minmax(360px, .8fr); }
-      .assumption-card { margin-top: 0; }
-      .engine { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0; }
-      .engine-stage:nth-child(3) { border-left: 1px solid rgb(255 255 255 / 16%); padding-left: clamp(15px, 2.5vw, 31px); }
-      .wedge-grid { grid-template-columns: 1.1fr .83fr .83fr; }
-      .distribution-layout { grid-template-columns: 1fr .93fr; }
-      .founder-layout { gap: 70px; grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr); }
-      .roadmap-grid { grid-template-columns: .72fr 1.28fr; }
-      .scale-row { grid-template-columns: 95px minmax(170px, .72fr) 1.28fr 35px; }
-      main > section { break-after: page; height: 720px; min-height: 720px; overflow: hidden; page-break-after: always; scroll-snap-align: none; width: 1280px; }
-      main > section:last-child { break-after: auto; page-break-after: auto; }
-      .problem { padding-bottom: 55px; padding-top: 55px; }
-      .problem .problem-strip { margin-top: 30px; }
-      .problem .problem-point { min-height: 150px; }
-      .system { padding-bottom: 60px; padding-top: 60px; }
-      .system .engine { margin-top: 30px; }
-      .system .engine-stage { min-height: 260px; }
-      .system .engine-stage > p { max-width: 240px; }
-      .system .system-note { margin-top: 25px; }
-      .wedge { padding-bottom: 46px; padding-top: 46px; }
-      .wedge .wedge-grid { margin-top: 28px; }
-      .wedge .wedge-card { min-height: 190px; }
-      .distribution { padding-bottom: 80px; padding-top: 80px; }
-      .scale { padding-bottom: 35px; padding-top: 35px; }
-      .scale .scale-stack { margin-top: 25px; }
-      .scale .scale-row { min-height: 82px; padding-bottom: 10px; padding-top: 10px; }
-      .founder { padding-bottom: 44px; padding-top: 44px; }
-      .founder-portrait { max-width: 335px; }
-      .founder-portrait figcaption { margin-top: 12px; }
-      .founder-copy h2 { font-size: 4.5rem; }
-      .founder-credentials { margin-top: 27px; }
-      .roadmap { padding-bottom: 40px; padding-top: 40px; }
-      .roadmap .roadmap-metrics { margin-top: 40px; }
-      .closing { padding-top: 72px; }
-      .closing .closing-main { padding-bottom: 35px; padding-top: 120px; }
-      .closing::after { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; scroll-snap-type: none; }
@@ -569,11 +478,10 @@
       <span>Memento</span><small>Academy</small>
     </a>
     <nav class="nav-links" aria-label="Pitch deck sections">
-      <a href="#thesis" data-nav="thesis">Thesis</a>
+      <a href="#problem" data-nav="problem">Problem</a>
       <a href="#engine" data-nav="engine">Engine</a>
       <a href="#wedge" data-nav="wedge">Wedge</a>
       <a href="#scale" data-nav="scale">Scale</a>
-      <a href="#founder" data-nav="founder">Founder</a>
       <a href="#roadmap" data-nav="roadmap">Roadmap</a>
     </nav>
   </header>
@@ -591,7 +499,9 @@
             </div>
           </div>
 
-          <div class="cover-art" aria-label="Illustration of Memento learning evidence and next-practice cards" role="img">
+          <div class="cover-art" aria-label="Illustration of a Memento capability map updating from student learning evidence" role="img">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+            <span class="floating-node node-pink"></span><span class="floating-node node-mint"></span><span class="floating-node node-sky"></span>
             <article class="signal-card">
               <span class="float-label">New evidence</span>
               <div class="signal-pill"><b>✓</b><strong>Writing response marked</strong></div>
@@ -615,11 +525,11 @@
       </div>
     </section>
 
-    <section class="problem" id="thesis" data-section="thesis" aria-labelledby="problem-title">
+    <section class="problem" id="problem" data-section="problem" aria-labelledby="problem-title">
       <div class="shell">
         <div class="problem-grid">
           <div class="section-intro problem-copy">
-            <span class="slide-number">The thesis</span>
+            <span class="slide-number">The problem</span>
             <h2 id="problem-title">Education still teaches to the <mark>middle.</mark></h2>
           </div>
           <aside class="assumption-card">
@@ -627,9 +537,9 @@
           </aside>
         </div>
         <div class="problem-strip">
-          <article class="problem-point"><b>01</b><h3>Most practice is blunt</h3><p>Students repeat work they have already mastered and miss the few weaknesses that constrain real progress.</p></article>
-          <article class="problem-point"><b>02</b><h3>Feedback is disconnected</h3><p>Even strong feedback often stays on the page. It rarely compounds into an accurate view of the learner.</p></article>
-          <article class="problem-point"><b>03</b><h3>AI is usually generic</h3><p>A chat answer is not a learning plan. Personalisation requires durable context, calibrated evidence and a system that acts on both.</p></article>
+          <article class="problem-point"><b>01</b><h3>Most practice is blunt</h3><p>Students who learn with individualized instruction outperform 84% of their classroom peers.</p></article>
+          <article class="problem-point"><b>02</b><h3>Feedback is disconnected</h3><p>Most feedback stays on the page and is never incorporated into further practice.</p></article>
+          <article class="problem-point"><b>03</b><h3>AI is usually generic</h3><p>Companies are building an AI tutor but lacking the context layer that makes it worthwhile.</p></article>
         </div>
       </div>
     </section>
@@ -655,14 +565,14 @@
         <div class="wedge-top"><div class="section-intro"><span class="slide-number">GTM - The first academy</span><h2 id="wedge-title">Start where urgency is unmistakable.</h2><p>Hong Kong secondary English is our launch market: exam-led, tutor-dense and unusually well suited to a structured learning model.</p></div><div class="wedge-stamp">One sharp<br>initial<br>market</div></div>
         <div class="wedge-grid">
           <article class="wedge-card"><b>Subject fit</b><h3>English is hierarchical.</h3><p>Hierarchical domains like language and maths are well suited to directed knowledge-graph learning.</p></article>
-          <article class="wedge-card wedge-stat-card"><b>Demand</b><h3 class="wedge-stat">85%</h3><p>of Hong Kong secondary school students have a personal tutor.</p></article>
+          <article class="wedge-card wedge-stat-card"><b>Demand</b><h3 class="wedge-stat">&gt;50%</h3><p>of Hong Kong secondary school students receive some form of private tutoring.</p></article>
           <article class="wedge-card"><b>Distribution</b><h3>Tutors are natural partners.</h3><p>Memento gives tutors a way to improve students practice between sessions, while staying central to the relationship.</p></article>
         </div>
         <div class="wedge-tail"><p>The wedge is narrow by design: prove an outstanding adaptive experience in one demanding environment, then reuse the learning engine far beyond it.</p></div>
       </div>
     </section>
 
-    <section class="distribution" aria-labelledby="distribution-title">
+    <section class="distribution" aria-labelledby="distribution-title" hidden>
       <div class="shell distribution-layout">
         <div class="distribution-copy">
           <div class="section-intro"><span class="slide-number">The human loop</span><h2 id="distribution-title">Make the best tutors more powerful.</h2><p>Memento Academy is being piloted alongside private tutors. Their student knowledge informs the model; the model gives them a clearer, continuous view of where their time matters most.</p></div>
@@ -687,28 +597,6 @@
       </div>
     </section>
 
-    <section class="founder" id="founder" data-section="founder" aria-labelledby="founder-title">
-      <div class="shell">
-        <div class="founder-layout">
-          <figure class="founder-portrait">
-            <img src="assets/magnus-ahmad.png" alt="Magnus Ahmad">
-            <figcaption>Founder, Memento</figcaption>
-          </figure>
-          <div class="founder-copy">
-            <span class="slide-number">Founder</span>
-            <h2 id="founder-title">Magnus Ahmad</h2>
-            <p class="founder-tenure">10 years in product &amp; tech.</p>
-            <p class="founder-summary">A repeat founder and product operator building Memento’s adaptive learning layer for education.</p>
-            <div class="founder-credentials" aria-label="Magnus Ahmad credentials">
-              <article class="founder-credential founder-education"><div class="founder-logo-row"><img src="assets/oxford-university.svg" alt="University of Oxford"><div class="founder-lbs-mark"><img class="lbs-logo" src="assets/london-business-school.svg" alt="London Business School"></div></div></article>
-              <article class="founder-credential founder-blocksense"><span>Repeat founder</span><img src="assets/blocksense-network.svg" alt="Blocksense Network"></article>
-              <article class="founder-credential founder-amazon"><span>Ex Amazon</span><img src="assets/amazon.svg" alt="Amazon"></article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="roadmap" id="roadmap" data-section="roadmap" aria-labelledby="roadmap-title">
       <div class="shell">
         <div class="roadmap-grid">
@@ -726,7 +614,7 @@
     <section class="closing" aria-labelledby="closing-title">
       <div class="shell">
         <div class="closing-main"><div><span  class="slide-number">Memento Academy</span><h2 id="closing-title">Make <em>personalised tuition</em> available to all.</h2></div></div>
-        <footer class="closing-foot"><span>magnus.ahmad@gmail.com &nbsp;|&nbsp; x.com/sungamma</span><b>Memento</b></footer>
+        <footer class="closing-foot"><span>Private &amp; confidential · July 2026</span><b>Memento</b></footer>
       </div>
     </section>
   </main>
