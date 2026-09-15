@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffafa">
+  <meta name="theme-color" content="#fbf5ea">
   <meta name="description" content="Memento Academy — the adaptive learning layer for education.">
   <title>Memento Academy — Adaptive learning</title>
   <style>
@@ -15,22 +15,22 @@
     }
 
     :root {
-      --ink: #211d21;
-      --muted: #6f6870;
-      --quiet: #9d959d;
-      --line: #e8dfe5;
-      --paper: #fdf8f8;
-      --paper-soft: #f7f3f2;
-      --paper-deep: #f1edec;
-      --pink: #df8cb7;
-      --pink-deep: #b85f8b;
-      --pink-pale: #ffdeef;
-      --lilac: #eae1f3;
-      --mint: #dff1e7;
-      --mint-deep: #377658;
-      --sky: #dcebf2;
-      --sky-deep: #4a7389;
-      --plum: #382c38;
+      --ink: #1c1815;
+      --muted: #6e6559;
+      --quiet: #a6998a;
+      --line: #ded2bd;
+      --paper: #fbf5ea;
+      --paper-soft: #f4ebd9;
+      --paper-deep: #efe5d3;
+      --pink: #c13a63;
+      --pink-deep: #c13a63;
+      --pink-pale: #fce5ee;
+      --lilac: #fce5dc;
+      --mint: #e0f3e9;
+      --mint-deep: #216d49;
+      --sky: #fff2cd;
+      --sky-deep: #896000;
+      --plum: #1c1815;
       --max: 1240px;
       --gutter: clamp(20px, 4vw, 54px);
       --radius: 28px;
@@ -55,8 +55,8 @@
     .deck-nav {
       align-items: center;
       backdrop-filter: blur(16px);
-      background: rgb(253 248 248 / 88%);
-      border-bottom: 1px solid rgb(232 223 229 / 78%);
+      background: rgb(251 245 234 / 94%);
+      border-bottom: 1px solid var(--line);
       display: flex;
       height: 72px;
       justify-content: space-between;
@@ -195,60 +195,6 @@
     .cover-meta span + span { border-left: 1px solid var(--line); padding-left: 18px; }
     .scroll-cue { align-items: center; color: var(--muted); display: flex; font-size: .72rem; font-weight: 650; gap: 10px; letter-spacing: .02em; margin-bottom: 26px; }
     .scroll-cue::before { background: var(--pink-deep); border-radius: 8px; content: ""; height: 27px; position: relative; width: 1px; }
-
-    .cover-art { min-height: 480px; position: relative; }
-    .orbit { border: 1px solid rgb(184 95 139 / 21%); border-radius: 50%; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); }
-    .orbit-a { height: 470px; width: 470px; }
-    .orbit-b { height: 340px; width: 340px; }
-    .orbit-c { height: 205px; width: 205px; }
-    .capability-card {
-      background: rgb(255 255 255 / 86%);
-      border: 1px solid rgb(255 255 255 / 93%);
-      border-radius: 25px;
-      box-shadow: 0 26px 75px rgb(74 50 64 / 12%);
-      left: 50%;
-      padding: 21px;
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: min(360px, 90%);
-      z-index: 3;
-    }
-    .card-kicker { color: var(--muted); font-size: .62rem; font-weight: 740; letter-spacing: .1em; text-transform: uppercase; }
-    .student-line { align-items: center; display: flex; gap: 10px; margin: 15px 0 18px; }
-    .student-avatar { align-items: center; background: var(--lilac); border-radius: 50%; color: #755d83; display: inline-flex; font-size: .76rem; font-weight: 700; height: 29px; justify-content: center; width: 29px; }
-    .student-line strong { font-size: .83rem; font-weight: 650; }
-    .student-line small { color: var(--muted); font-size: .7rem; margin-left: auto; }
-    .skill-row { align-items: center; display: grid; gap: 11px; grid-template-columns: 1fr 90px 34px; margin: 11px 0; }
-    .skill-row span { font-size: .7rem; font-weight: 610; }
-    .skill-track { background: #eee8ec; border-radius: 100px; height: 6px; overflow: hidden; }
-    .skill-track i { background: var(--pink-deep); border-radius: inherit; display: block; height: 100%; }
-    .skill-track.mint i { background: var(--mint-deep); }
-    .skill-track.sky i { background: var(--sky-deep); }
-    .skill-row em { color: var(--muted); font-size: .65rem; font-style: normal; text-align: right; }
-    .next-card, .signal-card {
-      backdrop-filter: blur(8px);
-      background: rgb(255 255 255 / 78%);
-      border: 1px solid rgb(255 255 255 / 94%);
-      border-radius: 18px;
-      box-shadow: 0 18px 45px rgb(74 50 64 / 10%);
-      padding: 14px 15px;
-      position: absolute;
-      z-index: 4;
-    }
-    .next-card { bottom: 54px; right: 0; width: 202px; }
-    .signal-card { left: 2%; top: 32px; width: 172px; }
-    .float-label { color: var(--muted); display: block; font-size: .59rem; font-weight: 730; letter-spacing: .08em; text-transform: uppercase; }
-    .next-card strong, .signal-card strong { display: block; font-size: .74rem; line-height: 1.25; margin-top: 7px; }
-    .next-card p, .signal-card p { color: var(--muted); font-size: .64rem; line-height: 1.4; margin: 5px 0 0; }
-    .mini-progress { background: #eee8ec; border-radius: 99px; height: 4px; margin-top: 11px; overflow: hidden; }
-    .mini-progress i { background: var(--pink-deep); border-radius: inherit; display: block; height: 100%; width: 72%; }
-    .signal-pill { align-items: center; display: flex; gap: 6px; }
-    .signal-pill b { background: var(--mint); border-radius: 50%; color: var(--mint-deep); font-size: .65rem; height: 19px; padding-top: 2px; text-align: center; width: 19px; }
-    .floating-node { border-radius: 50%; position: absolute; z-index: 2; }
-    .node-pink { background: var(--pink); box-shadow: 0 0 0 11px rgb(223 140 183 / 12%); height: 15px; right: 17%; top: 14%; width: 15px; }
-    .node-mint { background: #a8d7b8; box-shadow: 0 0 0 9px rgb(168 215 184 / 16%); bottom: 19%; height: 12px; left: 13%; width: 12px; }
-    .node-sky { background: #adcbd9; box-shadow: 0 0 0 9px rgb(173 203 217 / 18%); bottom: 6%; height: 10px; left: 35%; width: 10px; }
 
     /* Problem */
     .problem { padding: clamp(92px, 13vw, 172px) 0; }
@@ -470,11 +416,12 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
     }
   </style>
+  <link rel="stylesheet" href="assets/pitch-paper.css">
 </head>
 <body>
   <header class="deck-nav">
     <a class="brand" href="#top" aria-label="Memento Academy pitch deck home">
-      <img src="assets/memento-logo-transparent-2.png" alt="">
+      <img src="assets/memento-mark-transparent.png" alt="">
       <span>Memento</span><small>Academy</small>
     </a>
     <nav class="nav-links" aria-label="Pitch deck sections">
@@ -492,35 +439,23 @@
         <div class="cover-grid">
           <div class="cover-copy">
             <h1 id="cover-title">The adaptive <i>learning layer</i> for education.</h1>
-            <p class="cover-sub">Memento turns every student interaction into an evolving map of what they know, what is holding them back, and precisely what to teach next.</p>
+            <p class="cover-sub">Memento finds the gaps in a learner’s English, turns them into focused practice, and uses each answer to decide what comes next.</p>
             <div class="cover-meta" aria-label="Deck context">
               <span>In live beta</span>
-              <span>July 2026</span>
+              <span>September 2026</span>
             </div>
           </div>
 
-          <div class="cover-art" aria-label="Illustration of a Memento capability map updating from student learning evidence" role="img">
-            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
-            <span class="floating-node node-pink"></span><span class="floating-node node-mint"></span><span class="floating-node node-sky"></span>
-            <article class="signal-card">
-              <span class="float-label">New evidence</span>
-              <div class="signal-pill"><b>✓</b><strong>Writing response marked</strong></div>
-              <p>2 concepts updated with confidence.</p>
-            </article>
-            <article class="capability-card">
-              <span class="card-kicker">Student capability map</span>
-              <div class="student-line"><span class="student-avatar">A</span><strong>Amelia Chan</strong><small>updated now</small></div>
-              <div class="skill-row"><span>Inference</span><div class="skill-track mint"><i style="width:78%"></i></div><em>Secure</em></div>
-              <div class="skill-row"><span>Verb patterns</span><div class="skill-track"><i style="width:45%"></i></div><em>Focus</em></div>
-              <div class="skill-row"><span>Argument structure</span><div class="skill-track sky"><i style="width:63%"></i></div><em>Growing</em></div>
-            </article>
-            <article class="next-card">
-              <span class="float-label">Next best practice</span>
-              <strong>Precision with verb patterns</strong>
-              <p>Short writing task · 8 mins</p>
-              <div class="mini-progress"><i></i></div>
-            </article>
-          </div>
+          <figure class="cover-fan" aria-label="Memento product screens: find your gaps, practise what is relevant, and see your progress. Illustrative student data.">
+            <div class="method-fan-art" aria-hidden="true">
+              <div class="method-fan-card method-fan-card-finished"><img src="assets/home-fan/finished.png" alt=""></div>
+              <div class="method-fan-card method-fan-hit-essay"><span class="method-fan-label"><i></i>Find your gaps</span><img src="assets/home-fan/essay.png" alt=""></div>
+              <div class="method-fan-card method-fan-hit-practice"><span class="method-fan-label"><i></i>Practice what's relevant</span><img src="assets/home-fan/practice.png" alt="" fetchpriority="high"></div>
+              <div class="method-fan-card method-fan-hit-student"><span class="method-fan-label"><i></i>See your breakthroughs</span><img src="assets/home-fan/student.png" alt=""></div>
+              <div class="method-fan-card method-fan-card-goal"><img src="assets/home-fan/goal.png" alt=""></div>
+            </div>
+            <figcaption>Find your gaps. Practise what matters. See your progress.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -549,24 +484,24 @@
         <div class="section-intro">
           <span class="slide-number">The Memento engine</span>
           <h2 id="engine-title">Every answer makes the next lesson sharper.</h2>
-          <p>Memento Academy is not a library of AI exercises. It is a closed learning loop that accumulates evidence about each student over time.</p>
+          <p>A diagnostic sets the starting point. Practice and writing feedback build a record of each learner’s strengths and gaps, so the next task reflects what they need.</p>
         </div>
         <div class="engine" aria-label="Four-step adaptive learning loop">
-          <article class="engine-stage"><span class="engine-no">01 / ELICIT</span><h3>Capture a real response</h3><p>Students work through tasks that reveal understanding.</p><div class="engine-mark"><div class="mark-response">"The writer <u>suggested me to consider</u> how the city changes…"</div></div><i class="engine-connector"></i></article>
-          <article class="engine-stage"><span class="engine-no">02 / INTERPRET</span><h3>Turn work into evidence</h3><p>Answers are evaluated against clear content and assessment contracts — including the why behind a miss.</p><div class="engine-mark"><div class="mark-evidence"><span>↗ Verb complement pattern</span><span>✓ Overall inference is sound</span></div></div><i class="engine-connector"></i></article>
-          <article class="engine-stage"><span class="engine-no">03 / MAP</span><h3>Update the graph</h3><p>Each observation belongs to a connected capability model, with confidence and dependencies visible.</p><div class="engine-mark"><div class="mark-graph"><svg viewBox="0 0 152 105" aria-hidden="true"><path d="M76 11L32 47M76 11L119 47M32 47L20 89M32 47L72 89M119 47L98 89M119 47L137 89" stroke="rgba(255,255,255,.24)" stroke-width="1.5"/><circle cx="76" cy="11" r="8" fill="#df8cb7"/><circle cx="32" cy="47" r="8" fill="#dff1e7"/><circle cx="119" cy="47" r="8" fill="#dcebf2"/><circle cx="20" cy="89" r="8" fill="#df8cb7"/><circle cx="72" cy="89" r="8" fill="rgba(255,255,255,.16)"/><circle cx="98" cy="89" r="8" fill="#dff1e7"/><circle cx="137" cy="89" r="8" fill="rgba(255,255,255,.16)"/></svg></div></div><i class="engine-connector"></i></article>
-          <article class="engine-stage"><span class="engine-no">04 / ADAPT</span><h3>Select the next move</h3><p>The system adapts focus, difficulty and feedback.</p><div class="engine-mark"><div class="mark-queue"><span class="queue-item">Verb patterns <i></i></span><span class="queue-item">Evidence in writing <i></i></span></div></div></article>
+          <article class="engine-stage"><span class="engine-no">01 / ELICIT</span><h3>Capture a real response</h3><p>Learners answer questions and submit writing that reveal their understanding.</p><div class="engine-mark"><div class="mark-response">"The writer <u>suggested me to consider</u> how the city changes…"</div></div><i class="engine-connector"></i></article>
+          <article class="engine-stage"><span class="engine-no">02 / INTERPRET</span><h3>Turn work into evidence</h3><p>Assess each response against clear criteria and identify the skill behind a mistake.</p><div class="engine-mark"><div class="mark-evidence"><span>↗ Verb complement pattern</span><span>✓ Overall inference is sound</span></div></div><i class="engine-connector"></i></article>
+          <article class="engine-stage"><span class="engine-no">03 / MAP</span><h3>Update the graph</h3><p>Build a connected record of strengths, gaps and the evidence behind them.</p><div class="engine-mark"><div class="mark-graph"><svg viewBox="0 0 152 105" aria-hidden="true"><path d="M76 11L32 47M76 11L119 47M32 47L20 89M32 47L72 89M119 47L98 89M119 47L137 89" stroke="rgba(255,255,255,.24)" stroke-width="1.5"/><circle cx="76" cy="11" r="8" fill="#c13a63"/><circle cx="32" cy="47" r="8" fill="#e0f3e9"/><circle cx="119" cy="47" r="8" fill="#fff2cd"/><circle cx="20" cy="89" r="8" fill="#c13a63"/><circle cx="72" cy="89" r="8" fill="rgba(255,255,255,.16)"/><circle cx="98" cy="89" r="8" fill="#e0f3e9"/><circle cx="137" cy="89" r="8" fill="rgba(255,255,255,.16)"/></svg></div></div><i class="engine-connector"></i></article>
+          <article class="engine-stage"><span class="engine-no">04 / ADAPT</span><h3>Select the next move</h3><p>Choose what to practise next and when to revisit it.</p><div class="engine-mark"><div class="mark-queue"><span class="queue-item">Verb patterns <i></i></span><span class="queue-item">Evidence in writing <i></i></span></div></div></article>
         </div>
       </div>
     </section>
 
     <section class="wedge" id="wedge" data-section="wedge" aria-labelledby="wedge-title">
       <div class="shell">
-        <div class="wedge-top"><div class="section-intro"><span class="slide-number">GTM - The first academy</span><h2 id="wedge-title">Start where urgency is unmistakable.</h2><p>Hong Kong secondary English is our launch market: exam-led, tutor-dense and unusually well suited to a structured learning model.</p></div><div class="wedge-stamp">One sharp<br>initial<br>market</div></div>
+        <div class="wedge-top"><div class="section-intro"><span class="slide-number">GTM - The first academy</span><h2 id="wedge-title">Start where urgency is unmistakable.</h2><p>We’re starting with Hong Kong secondary students improving their English for school and overseas study. Tutors provide an early route to learners; a self-serve offer is the next commercial test.</p></div><div class="wedge-stamp">One sharp<br>initial<br>market</div></div>
         <div class="wedge-grid">
-          <article class="wedge-card"><b>Subject fit</b><h3>English is hierarchical.</h3><p>Hierarchical domains like language and maths are well suited to directed knowledge-graph learning.</p></article>
+          <article class="wedge-card"><b>Subject fit</b><h3>Start with specific gaps.</h3><p>Reading, vocabulary and writing give us concrete skills to diagnose, practise and revisit over time.</p></article>
           <article class="wedge-card wedge-stat-card"><b>Demand</b><h3 class="wedge-stat">&gt;50%</h3><p>of Hong Kong secondary school students receive some form of private tutoring.</p></article>
-          <article class="wedge-card"><b>Distribution</b><h3>Tutors are natural partners.</h3><p>Memento gives tutors a way to improve students practice between sessions, while staying central to the relationship.</p></article>
+          <article class="wedge-card"><b>Distribution</b><h3>Tutors are natural partners.</h3><p>Memento gives tutors a way to improve students’ practice between sessions, while staying central to the relationship.</p></article>
         </div>
         <div class="wedge-tail"><p>The wedge is narrow by design: prove an outstanding adaptive experience in one demanding environment, then reuse the learning engine far beyond it.</p></div>
       </div>
@@ -587,12 +522,12 @@
 
     <section class="scale" id="scale" data-section="scale" aria-labelledby="scale-title">
       <div class="shell">
-        <div class="scale-top"><div class="section-intro"><span class="slide-number">The big picture</span><h2 id="scale-title">A better way to build education products.</h2><p>Once Memento’s adaptive loop is in place, expansion is a repeatable process of teaching the system a new domain.</p></div></div>
+        <div class="scale-top"><div class="section-intro"><span class="slide-number">The big picture</span><h2 id="scale-title">A better way to build education products.</h2><p>The same learning engine can support new subjects through course-specific skill maps, content and assessment criteria. English is where we are proving the approach.</p></div></div>
         <div class="scale-stack">
           <article class="scale-row"><b>01</b><h3>Capability model</h3><p>Define the concepts, dependencies and mastery signals that make a curriculum teachable in a graph.</p><i>→</i></article>
-          <article class="scale-row"><b>02</b><h3>Verified content contracts</h3><p>Give generation clear objectives, rubrics and quality controls.</p><i>→</i></article>
-          <article class="scale-row"><b>03</b><h3>Adaptive practice factory</h3><p>Create and improve thousands of differentiated practice paths</p><i>→</i></article>
-          <article class="scale-row"><b>04</b><h3>Continuous improvement</h3><p>Self-improvement loops recalibrate task difficulty from historic performance, detect anomalous questions and triage them before quality drifts.</p><i>→</i></article>
+          <article class="scale-row"><b>02</b><h3>Reviewed content and assessment</h3><p>Define objectives and marking criteria, then check generated tasks before publication.</p><i>→</i></article>
+          <article class="scale-row"><b>03</b><h3>Adaptive practice factory</h3><p>Create focused practice paths from reviewed content and each learner’s evidence.</p><i>→</i></article>
+          <article class="scale-row"><b>04</b><h3>Continuous improvement</h3><p>Use learner evidence and content audits to identify weak questions, refine difficulty and improve the next release.</p><i>→</i></article>
         </div>
       </div>
     </section>
@@ -600,21 +535,21 @@
     <section class="roadmap" id="roadmap" data-section="roadmap" aria-labelledby="roadmap-title">
       <div class="shell">
         <div class="roadmap-grid">
-          <div class="section-intro"><span class="slide-number">Near-term plan</span><h2 id="roadmap-title">Build a repeatable launch motion.</h2><p>The immediate goal: turn a promising pilot into a paid, tutor-led Academy with enough learning data to keep making the product sharper.</p></div>
+          <div class="section-intro"><span class="slide-number">Near-term plan</span><h2 id="roadmap-title">Build a repeatable launch motion.</h2><p>The next milestone is commercial validation: learners who return, parents who pay, and a repeatable way to reach the next cohort.</p></div>
           <div class="roadmap-line">
             <article class="milestone"><time>Now</time><div><h3>Private tutor pilots</h3><p>Validate the student loop, tutor workflow and quality of the learning evidence in a tightly supported setting.</p></div></article>
-            <article class="milestone future"><time>Autumn 2026</time><div><h3>Public paid launch</h3><p>Open the Academy ahead of peak mock and study season, with a focused offer for DSE English learners and their tutors.</p></div></article>
-            <article class="milestone future"><time>By Oct 26</time><div><h3>Distribution proof</h3><p>Target a tutor partner base large enough to support 1–2k students, alongside commercial pilots with five schools.</p></div></article>
+            <article class="milestone future"><time>Autumn 2026</time><div><h3>Public paid launch</h3><p>Launch a paid, self-serve English offer for Hong Kong secondary learners and their parents, and test conversion and repeat use.</p></div></article>
+            <article class="milestone future"><time datetime="2026-12">December 2026</time><div><h3>Distribution proof</h3><p>Target a tutor partner base large enough to support 1–2k students, alongside commercial pilots with five schools.</p></div></article>
           </div>
         </div>
-        <div class="roadmap-metrics" aria-label="Near-term targets"><div class="roadmap-metric"><strong>500</strong><span>tutor distribution partners targeted</span></div><div class="roadmap-metric"><strong>1–2k</strong><span>students supported through the partner channel</span></div><div class="roadmap-metric"><strong>5</strong><span>school commercial pilots in motion</span></div></div>
+        <div class="roadmap-metrics" aria-label="December 2026 targets"><div class="roadmap-metric"><strong>500</strong><span>tutor distribution partners targeted</span></div><div class="roadmap-metric"><strong>1–2k</strong><span>students targeted through the partner channel</span></div><div class="roadmap-metric"><strong>5</strong><span>school commercial pilots targeted</span></div></div>
       </div>
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
       <div class="shell">
         <div class="closing-main"><div><span  class="slide-number">Memento Academy</span><h2 id="closing-title">Make <em>personalised tuition</em> available to all.</h2></div></div>
-        <footer class="closing-foot"><span>Private &amp; confidential · July 2026</span><b>Memento</b></footer>
+        <footer class="closing-foot"><span>Private &amp; confidential · September 2026</span><b>Memento</b></footer>
       </div>
     </section>
   </main>

@@ -1,0 +1,84 @@
+/* Memento bright paper tokens and homepage fan geometry, September 2026.
+   Source: memento/app/static/web/{paper,method}.css. */
+:root {
+  --surface: #fbf5ea;
+  --surface-container-lowest: #fffaf2;
+  --on-surface: #1c1815;
+  --outline-variant: #ded2bd;
+  --primary: #c13a63;
+  --font-sans: var(--sans);
+}
+html { scroll-snap-type: y proximity; }
+.cover, .closing { background: var(--paper); }
+.cover-grid { display: flex; flex-direction: column; gap: 24px; justify-content: center; padding: 42px 0 48px; }
+.cover-copy { text-align: center; }
+.cover h1, .section-intro h2, .closing h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.cover h1 { font-size: clamp(2.8rem, 5.2vw, 5rem); max-width: 22ch; margin: 0 auto; }
+.cover-sub { max-width: 650px; margin: 20px auto 0; font-size: 1rem; }
+.cover-meta { justify-content: center; margin-top: 18px; }
+.cover-fan { width: min(1050px, 100%); margin: 0; }
+.method-fan-art { position: relative; width: 100%; aspect-ratio: 1600 / 660; container-type: inline-size; }
+.cover-fan figcaption { text-align: center; color: var(--muted); font-size: .8rem; margin-top: -10px; }
+.section-intro h2 { font-size: clamp(2.55rem, 5vw, 4.8rem); }
+.problem-copy h2, .system .section-intro h2, .wedge-top .section-intro h2 { max-width: 14ch; }
+.system .slide-number, .scale .slide-number { color: #c6bbaa; }
+.wedge-card { border-radius: 16px; box-shadow: none; }
+.wedge-card:first-child { border-color: #ebc8d5; }
+.wedge-card:nth-child(2) { border-color: #c7e2d1; }
+.wedge-card:nth-child(3) { border-color: #e8d69e; }
+.wedge-card:nth-child(3) p { color: #756135; }
+.wedge-stamp { border-color: var(--line); }
+.roadmap-metric strong, .wedge-stat { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.milestone { grid-template-columns: 100px 1fr; }
+.closing { background: var(--ink); }
+.closing h2 { max-width: 14ch; }
+.closing h2 em { color: #f4b8cd; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 6px; border-radius: 3px; }
+@media (max-width: 980px) {
+  .cover-grid { padding-top: 48px; }
+  .cover h1 { font-size: clamp(2.8rem, 6.5vw, 4.8rem); }
+}
+@media (max-width: 680px) {
+  .cover-grid { gap: 36px; padding-top: 42px; }
+  .cover h1 { font-size: clamp(2.65rem, 10vw, 4rem); }
+  .cover-sub { font-size: .95rem; }
+  .cover-fan figcaption { font-size: .7rem; line-height: 1.5; margin-top: 12px; }
+  .section-intro h2 { font-size: clamp(2.55rem, 10vw, 4rem); }
+  .milestone { grid-template-columns: 78px 1fr; gap: 12px; }
+}
+.method-fan-card {
+  box-sizing: border-box; position: absolute;
+  top: 1.8125cqw; left: 35.9375cqw; width: 28.125cqw; height: 28.125cqw;
+  padding: 0; text-align: left; overflow: hidden;
+  transform-origin: 50% 40cqw;
+  background: var(--surface-container-lowest); color: var(--on-surface);
+  border: .09375cqw solid var(--outline-variant); border-radius: 1.4375cqw;
+  box-shadow: 0 .25cqw .4375cqw #4a382b08, 0 1.125cqw 2.125cqw -.9375cqw #4a382b35;
+}
+
+.method-fan-hit-essay { transform: translateX(-20%) rotate(-17deg); z-index: 3; }
+.method-fan-hit-student { transform: translateX(20%) rotate(17deg); z-index: 2; }
+.method-fan-hit-practice { z-index: 4; transform-origin: center; }
+.method-fan-label {
+  display: flex; align-items: center; gap: .5625cqw; height: 3.0625cqw;
+  padding: 0 1.3125cqw; border-bottom: 1px solid var(--outline-variant);
+  font: 550 .8125cqw/1.5 var(--font-sans); letter-spacing: .02em; white-space: nowrap;
+}
+.method-fan-label i { display: block; width: .4375cqw; height: .4375cqw; border-radius: 50%; background: #347556; }
+.method-fan-hit-essay .method-fan-label i { background: var(--primary); }
+.method-fan-hit-student .method-fan-label { justify-content: flex-end; }
+.method-fan-hit-student .method-fan-label i { background: #445e7d; }
+.method-fan-card > img { display: block; width: 100%; height: calc(100% - 3.0625cqw); object-fit: cover; object-position: top center; }
+.method-fan-hit-essay > img { object-position: center 78%; }
+.method-fan-hit-student > img { width: 15cqw; height: 25cqw; object-fit: contain; object-position: center top; margin-left: 12.8125cqw; }
+.method-fan-card-finished, .method-fan-card-goal { top: 4.875cqw; height: 25.0625cqw; transform-origin: 50% 36.9375cqw; }
+.method-fan-card-finished { transform: translateX(-28.88889%) rotate(-34deg); z-index: 1; background: var(--surface); }
+.method-fan-card-finished > img { width: 23.125cqw; height: 22.5cqw; object-fit: contain; }
+.method-fan-card-goal { transform: translateX(28.88889%) rotate(34deg); z-index: 0; }
+.method-fan-card-goal > img { height: 100%; }
